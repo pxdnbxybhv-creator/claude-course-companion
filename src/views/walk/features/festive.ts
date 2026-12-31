@@ -418,7 +418,7 @@ export const lantern = feature('lantern', async (bag, ctx) => {
 // ───────────────────────────── 元旦 ─────────────────────────────
 
 export const newyear = feature('newyear', (bag, ctx) => {
-  if (!ctx.env.festivals.includes('newyear')) return;
+  if (!ctx.env.festivals.includes('newyear') || ctx.env.festivals.includes('crossyear')) return;
   const night = festivalNight(bag);
   const fw = fireworks(bag, { every: [2.5, 5], onlyAtNight: true });
   const year = newYearOf(ctx.env.date);

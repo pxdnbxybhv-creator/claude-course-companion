@@ -252,3 +252,5 @@
   :lang(en) .garden-title { display: contents; }
   :lang(en) .garden-date { order: 9; flex: 1 0 100%; }
 }
+
+.garden-crossyear {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 8px;padding:9px 16px;max-width:calc(100% - 32px);border:1px solid #b98b54;border-radius:5px;background:#f1e0c1;color:#713c32;font:inherit;font-size:14px;cursor:pointer;}

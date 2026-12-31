@@ -1,0 +1,25 @@
+.cy-invite { position:absolute; top:calc(env(safe-area-inset-top) + 66px); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:12px; padding:6px 7px 6px 13px; border:1px solid #c6a66d; border-radius:7px; color:#f4e6cc; background:#302b26df; box-shadow:0 3px 16px #241a1633; pointer-events:auto; max-width:calc(100% - 26px); white-space:nowrap; font-size:12px; }
+.cy-invite[hidden], .cy-ceremony [hidden], .walk.is-photo .cy-invite {display:none!important;}
+.cy-clock,.cy-time {font-variant-numeric:tabular-nums;}
+.cy-open,.cy-replay,.cy-exit {pointer-events:auto; border:1px solid #e4c6a1; color:#fff4df; background:#763b31; border-radius:5px; padding:8px 13px; font:inherit; cursor:pointer; min-height:40px; white-space:nowrap;}
+.cy-open:disabled{opacity:.5;cursor:default;}
+.cy-ceremony {pointer-events:none; color:#f9ead1;}
+.cy-heading {position:absolute; left:50%; top:calc(env(safe-area-inset-top) + 18px); transform:translateX(-50%); text-align:center; font-size:clamp(17px,2.8vw,26px); letter-spacing:.12em; text-shadow:0 2px 9px #201711; color:#fff0d6; background:#272019b4; border-radius:7px; padding:7px 19px; white-space:nowrap;}
+.cy-time {display:block; font-size:11px; letter-spacing:.03em; margin-top:4px;}
+.cy-exit {position:absolute; top:calc(env(safe-area-inset-top) + 16px); right:calc(env(safe-area-inset-right) + 14px); font-size:12px;background:#28241fd9;}
+.cy-caption {position:absolute; bottom:calc(env(safe-area-inset-bottom) + 14px); left:50%; width:min(600px,calc(100% - 26px)); transform:translateX(-50%); padding:12px 18px; border:1px solid #d0ab6c88; border-radius:8px; background:#282019ed; color:#f8ead5; box-shadow:0 8px 32px #1a100f55; text-align:center; min-height:65px;}
+.cy-lines{min-height:36px; display:grid; gap:4px; font-size:clamp(12px,1.7vw,15px); line-height:1.6;}
+.cy-line {margin:0; text-align:left;display:grid;grid-template-columns: minmax(3.2em,auto) 1fr; gap:12px;}
+.cy-speaker{color:#f1bd77; white-space:nowrap;}
+.cy-chorus{font-size:clamp(23px,4vw,36px);letter-spacing:.08em;color:#ffdf9c;margin:2px 0;}
+.cy-small{margin:0;color:#e1c8a5;font-size:13px;}
+.cy-controls{display:flex;justify-content:center;gap:10px;margin-top:4px;}
+@media(max-width:560px){.cy-invite{top:calc(env(safe-area-inset-top) + 60px);gap:8px;}.cy-heading{font-size:15px;left:12px;transform:none;padding:7px 10px;}.cy-caption{padding:9px 12px;}.cy-lines{font-size:12px;}.cy-line{gap:7px;}.cy-exit{padding:7px 10px;}}
+@media(max-height:520px) and (orientation:landscape){.cy-caption{left:12px;bottom:8px;transform:none;width:min(420px,45%);padding:6px 10px;}.cy-heading{top:8px;}.cy-exit{top:8px;}}
+
+.cy-ceremony button.cy-exit,.cy-ceremony button.cy-replay {border:1px solid #e4c6a1; color:#fff4df; background:#763b31; border-radius:5px; padding:8px 13px; min-height:40px;}
+.cy-ceremony button.cy-exit {background:#28241fd9;}
+.walk:has(.cy-ceremony) .walk-top,.walk:has(.cy-ceremony) .walk-stick,.walk:has(.cy-ceremony) .walk-touch-dock {visibility:hidden;pointer-events:none;}
+/* The ceremony is a cutscene, not a menu stacked over the ordinary walk HUD. */
+.walk:has(.cy-ceremony) :is(.walk-banner,.walk-counters,.walk-toast,.walk-prompt,.walk-deck,.walk-rail,.walk-hint,.walk-reticle,.walk-lockhint,.walk-case-chip) {visibility:hidden!important;pointer-events:none!important;}
+.walk:has(.cy-ceremony) .walk-layer > :not(.cy-ceremony) {visibility:hidden!important;pointer-events:none!important;}

@@ -3,6 +3,7 @@
 import { toLunar } from '../../../core/lunar';
 import { termOnDay } from '../../../core/solarterms';
 import type { FestivalKey } from '../types';
+import { inCrossyear } from './crossyear-time';
 
 /** Every festival with an easter egg, in calendar order (for the preview picker). */
 export const FESTIVALS: { key: FestivalKey; zh: string; en: string }[] = [
@@ -16,13 +17,15 @@ export const FESTIVALS: { key: FestivalKey; zh: string; en: string }[] = [
   { key: 'chongyang', zh: '重阳', en: 'Double Ninth' },
   { key: 'dongzhi', zh: '冬至', en: 'Winter Solstice' },
   { key: 'laba', zh: '腊八', en: 'Laba' },
+  { key: 'crossyear', zh: '2027 · 半亩跨年', en: '2027 · New Year gathering' },
 ];
 
 /** The festivals whose easter eggs apply on this date (its local calendar day). */
 export function festivalsOn(date: Date): FestivalKey[] {
   const out: FestivalKey[] = [];
   const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
-  if (m === 0 && d === 1) out.push('newyear');
+  if (inCrossyear(date.getTime())) out.push('crossyear');
+  else if (m === 0 && d === 1) out.push('newyear');
   const l = toLunar(date);
   const md = l.leap ? 0 : l.month * 100 + l.day;
   // 春节: 除夕 (the eve — tomorrow is 正月初一) through 初三.

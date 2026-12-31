@@ -20,6 +20,7 @@ import { openMail } from '../app/mail';
 import { MailGlyph, mailLabel } from './mail/MailHost';
 import { introOn, noteDemoSeed, registerGarden, releaseGarden, type GardenHooks } from '../app/intro';
 import './garden/garden.css';
+import { inCrossyear } from './walk/features/crossyear-time';
 
 // Dev / README screenshots: /?demo=1#garden seeds the demo garden once (&lang=en for English),
 // /?demo=0#garden shows an empty, already-welcomed garden. The flag is stripped after use.
@@ -160,6 +161,8 @@ export function GardenView() {
           </svg>
         </button>
       </header>
+
+      {inCrossyear(Date.now()) && <button class="garden-crossyear" onClick={(e) => go('walk', e)}>{t('2027 · 入画与同伴拜年', '2027 · New Year greetings in the garden')} <span aria-hidden="true">›</span></button>}
 
       <GardenStage
         plants={plants}

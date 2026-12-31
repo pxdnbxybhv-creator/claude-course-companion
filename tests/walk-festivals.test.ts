@@ -11,7 +11,7 @@ const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return 
 describe('walk festivals', () => {
   it('lists every festival once, in calendar order', () => {
     expect(FESTIVALS.map((f) => f.key)).toEqual([
-      'newyear', 'spring', 'lantern', 'qingming', 'dragonboat', 'qixi', 'midautumn', 'chongyang', 'dongzhi', 'laba',
+      'newyear', 'spring', 'lantern', 'qingming', 'dragonboat', 'qixi', 'midautumn', 'chongyang', 'dongzhi', 'laba', 'crossyear',
     ]);
     for (const f of FESTIVALS) expect(f.zh.length).toBeGreaterThan(0);
   });

@@ -967,6 +967,7 @@ export async function createWorld(o: WorldOptions): Promise<WorldHandle> {
   let applyLens: () => void = () => {};
   /** Pocket regions' doors for fast travel (WorldExtras.pocketDoor): travel() calls the one for its id once its curtain lifts. */
   const pocketDoors = new Map<RegionId, () => void | Promise<void>>();
+  let playerPresentationHidden = false;
   const ctx: WorldCtxCore & WorldExtras = {
     THREE, scene, camera, renderer,
     groundY: floorY,
@@ -975,6 +976,7 @@ export async function createWorld(o: WorldOptions): Promise<WorldHandle> {
     // features dress the walled garden: keep them well inside its wall
     bounds: { radius: 21 },
     player,
+    setPlayerPresentationHidden: (hidden) => { playerPresentationHidden = hidden; },
     env,
     addInteractable,
     addCollider,
@@ -1448,9 +1450,9 @@ export async function createWorld(o: WorldOptions): Promise<WorldHandle> {
       player.root.rotation.y = h;
     }
     // the walker hides from its own eyes (its shadow and what it holds too); in a photograph it shows unless hidden
-    const show = photo.active ? photo.walkerShown : !(controls.fp > 0.05 && camera.position.distanceTo(controls.eye) < 0.9);
+    const show = !playerPresentationHidden && (photo.active ? photo.walkerShown : !(controls.fp > 0.05 && camera.position.distanceTo(controls.eye) < 0.9));
     // (with real shadows, the body hidden from its own eyes stays as a shadow: see ghostWalker)
-    const ghost = !show && !photo.active && renderer.shadowMap.enabled;
+    const ghost = !playerPresentationHidden && !show && !photo.active && renderer.shadowMap.enabled;
     if (show !== walkerShown || ghost !== ghostOn) {
       walkerShown = show;
       if (ghost !== ghostOn) { ghostOn = ghost; ghostWalker(ghost); }

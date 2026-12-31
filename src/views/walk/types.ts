@@ -11,6 +11,7 @@ import type { CharacterId } from '../../data/characters';
 
 /** Festivals that have an easter egg. */
 export type FestivalKey =
+  | 'crossyear'   // 2026/2027 special celebration (Beijing time)
   | 'newyear'     // 元旦 Jan 1
   | 'spring'      // 春节 lunar 1/1 (and 除夕 the night before)
   | 'lantern'     // 元宵 lunar 1/15
@@ -161,6 +162,8 @@ export interface WorldCtx {
   /** Rough bounds of the garden the player can roam. */
   bounds: { radius: number };
   player: Player;
+  /** Hide the avatar and shadow during an opt-in cast presentation. */
+  setPlayerPresentationHidden?(hidden: boolean): void;
   env: SceneEnv & {
     date: Date;
     festivals: FestivalKey[];

@@ -6,6 +6,7 @@ import { LIFE } from './life';
 import { midautumn } from './midautumn';
 import { HIDDEN } from './hidden';
 import { FESTIVE } from './festive';
+import { crossyear } from './crossyear';
 import { SEASONAL } from './seasonal';
 import { closeSfx } from './sfx';
 import { disposeShared, type FreshFeature } from './kit';
@@ -53,7 +54,7 @@ function finale(): WorldFeature {
 }
 
 const LIST: WorldFeature[] = [
-  ...LIFE, ...HIDDEN, midautumn, ...FESTIVE, ...SEASONAL, ...MINIGAME_FEATURES,
+  ...LIFE, ...HIDDEN, midautumn, ...FESTIVE, crossyear, ...SEASONAL, ...MINIGAME_FEATURES,
   ...SKILLS_FEATURES, ...PARKOUR_FEATURES, ...NPCS_FEATURES, ...ENCOUNTERS_FEATURES,
   // the 桃源 story first, then its case (the case hooks into the story's director), then everyday life
   // after the story (二期「常住」: it answers the story through the same hooks), all before home

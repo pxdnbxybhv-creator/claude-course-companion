@@ -15,7 +15,7 @@ export interface Fireworks {
   salvo(n: number): void;
 }
 
-export function fireworks(bag: Bag, o: { every?: [number, number]; onlyAtNight?: boolean } = {}): Fireworks {
+export function fireworks(bag: Bag, o: { every?: [number, number]; onlyAtNight?: boolean; auto?: boolean } = {}): Fireworks {
   const ctx = bag.ctx;
   const { THREE, palette: P } = ctx;
   const still = reducedMotion();
@@ -97,7 +97,7 @@ export function fireworks(bag: Bag, o: { every?: [number, number]; onlyAtNight?:
   bag.frame((dt) => {
     dt = Math.min(dt, 0.1);
     const night = ctx.sky.isNight();
-    if (!o.onlyAtNight || night) {
+    if (o.auto !== false && (!o.onlyAtNight || night)) {
       next -= dt;
       if (next <= 0) { launch(); next = lo + Math.random() * (hi - lo); }
     }
